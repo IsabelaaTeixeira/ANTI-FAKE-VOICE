@@ -134,11 +134,18 @@ treinado com os dois últimos conjuntos, nem nenhuma escolha é feita com base n
 
 ## Setup
 
+Com Python 3.13 em Linux x86_64, instale as versões exatas do projeto, com o PyTorch
+para CPU:
+
 ```bash
-python3 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install --no-deps -r requirements-lock.txt
 ```
+
+Em outro sistema ou versão do Python, troque a última linha por
+`pip install -r requirements.txt`. As versões não são fixas nesse arquivo, então os
+resultados podem variar.
 
 O FFmpeg do sistema (via `apt`) **não** vem com os encoders AMR necessários para
 simular GSM e VoLTE. É preciso compilar um FFmpeg próprio:
@@ -168,9 +175,12 @@ uma versão de `transformers` incompatível com o resto do projeto. Por isso ela
 num ambiente virtual **separado**:
 
 ```bash
-python3 -m venv .venv-tts
-.venv-tts/bin/pip install torch torchaudio "coqui-tts[codec]"
+python3.13 -m venv .venv-tts
+.venv-tts/bin/pip install --no-deps -r requirements-tts-lock.txt
 ```
+
+Em outro sistema ou versão do Python, troque a última linha por
+`.venv-tts/bin/pip install torch torchaudio "coqui-tts[codec]"`.
 
 Todo o projeto roda em CPU, sem GPU. O pipeline completo leva pouco mais de um dia
 de processamento num notebook. A maior parte desse tempo é a extração de atributos
